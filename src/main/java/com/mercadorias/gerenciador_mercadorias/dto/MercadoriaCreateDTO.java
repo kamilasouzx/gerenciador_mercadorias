@@ -1,6 +1,6 @@
 package com.mercadorias.gerenciador_mercadorias.dto;
 
-import java.text.DecimalFormat;
+
 
 public class MercadoriaCreateDTO {
     private String nome;
