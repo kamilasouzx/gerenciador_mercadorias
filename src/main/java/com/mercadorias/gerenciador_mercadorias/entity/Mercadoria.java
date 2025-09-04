@@ -26,7 +26,7 @@ public class Mercadoria {
 
     public Mercadoria() {
     }
-
+//ok
     public Mercadoria(UUID id, String nome, DecimalFormat preco, int quantidade) {
         this.id = id;
         this.nome = nome;
