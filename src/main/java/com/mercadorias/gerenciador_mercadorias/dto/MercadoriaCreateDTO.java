@@ -4,13 +4,13 @@ import java.text.DecimalFormat;
 
 public class MercadoriaCreateDTO {
     private String nome;
-    private DecimalFormat preco;
+    private float preco;
     private int quantidade;
 
     public MercadoriaCreateDTO() {
     }
 
-    public MercadoriaCreateDTO(String nome,  DecimalFormat preco, int quantidade) {
+    public MercadoriaCreateDTO(String nome,  float preco, int quantidade) {
         this.nome = nome;
         this.preco = preco;
         this.quantidade = quantidade;
@@ -24,11 +24,11 @@ public class MercadoriaCreateDTO {
         this.nome = nome;
     }
 
-    public DecimalFormat getPreco() {
+    public float getPreco() {
         return preco;
     }
 
-    public void setPreco(DecimalFormat preco) {
+    public void setPreco(float preco) {
         this.preco = preco;
     }
 

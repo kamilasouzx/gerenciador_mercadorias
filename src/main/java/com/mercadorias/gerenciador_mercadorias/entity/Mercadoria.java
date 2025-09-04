@@ -2,7 +2,6 @@ package com.mercadorias.gerenciador_mercadorias.entity;
 
 import jakarta.persistence.*;
 
-import java.text.DecimalFormat;
 import java.util.UUID;
 
 @Entity
@@ -15,7 +14,7 @@ public class Mercadoria {
     @Column(nullable = false)
     private String nome;
     @Column(nullable = false)
-    private DecimalFormat preco;
+    private float preco;
     @Column(nullable = false)
     private int quantidade;
 
@@ -32,7 +31,7 @@ public class Mercadoria {
     public Mercadoria() {
     }
 
-    public Mercadoria(UUID id, String nome, DecimalFormat preco, int quantidade) {
+    public Mercadoria(UUID id, String nome, float preco, int quantidade) {
         this.id = id;
         this.nome = nome;
         this.preco = preco;
@@ -55,11 +54,11 @@ public class Mercadoria {
         this.nome = nome;
     }
 
-    public DecimalFormat getPreco() {
+    public float getPreco() {
         return preco;
     }
 
-    public void setPreco(DecimalFormat preco) {
+    public void setPreco(float preco) {
         this.preco = preco;
     }
 
