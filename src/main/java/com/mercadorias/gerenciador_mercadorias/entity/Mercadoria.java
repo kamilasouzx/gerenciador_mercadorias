@@ -19,11 +19,16 @@ public class Mercadoria {
     @Column(nullable = false)
     private int quantidade;
 
-    //relacionamento
+    //relacionamentos
     @ManyToOne
     @JoinColumn (name = "categoria_id")
     private Categoria categoria;
 
+    @ManyToOne
+    @JoinColumn (name = "fornecedor_id")
+    private Fornecedor fornecedor;
+
+    //construtores
     public Mercadoria() {
     }
 

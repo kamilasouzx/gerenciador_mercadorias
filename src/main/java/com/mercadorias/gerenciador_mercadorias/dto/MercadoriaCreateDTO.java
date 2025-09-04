@@ -6,16 +6,14 @@ public class MercadoriaCreateDTO {
     private String nome;
     private DecimalFormat preco;
     private int quantidade;
-    private String categoria;
 
     public MercadoriaCreateDTO() {
     }
 
-    public MercadoriaCreateDTO(String nome,  DecimalFormat preco, int quantidade, String categoria) {
+    public MercadoriaCreateDTO(String nome,  DecimalFormat preco, int quantidade) {
         this.nome = nome;
         this.preco = preco;
         this.quantidade = quantidade;
-        this.categoria = categoria;
     }
 
     public String getNome() {
@@ -40,13 +38,5 @@ public class MercadoriaCreateDTO {
 
     public void setQuantidade(int quantidade) {
         this.quantidade = quantidade;
-    }
-
-    public String getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
     }
 }
