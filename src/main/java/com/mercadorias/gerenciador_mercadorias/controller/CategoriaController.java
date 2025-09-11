@@ -14,32 +14,33 @@ public class CategoriaController {
     @Autowired
     CategoriaService service;
 
-    // pegar uma categoria pelo seu id
-    @ GetMapping("/{id}")
-    public CategoriaCreateDTO findById(@PathVariable("id") UUID id){
-        return service.findById (id);
+    //    pegar uma categoria pelo seu id5
+    @GetMapping("/{id}")
+    public CategoriaCreateDTO findById(@PathVariable("id") UUID id) {
+        return service.findById(id);
     }
-    // pegar todas as categorias
+
+    //    pegar todas as categorias
     @GetMapping
-    public List<CategoriaCreateDTO> findAll(){
+    public List<CategoriaCreateDTO> findAll() {
         return service.findAll();
     }
-    // salvar uma categoria
+
+    //    salvar uma categoria
     @PostMapping
-    public CategoriaCreateDTO save(
-            @RequestBody CategoriaCreateDTO categoriaCreateDTO ){
+    public CategoriaCreateDTO save(@RequestBody CategoriaCreateDTO categoriaCreateDTO) {
         return service.save(categoriaCreateDTO);
     }
-    // atualizar uma categoria
+
+    //    atualizar uma categoria
     @PutMapping("/{id}")
-    public CategoriaCreateDTO update(
-            @PathVariable("id")UUID id,
-            @RequestBody CategoriaCreateDTO categoriaCreateDTO){
-        return service.update(id,categoriaCreateDTO);
+    public CategoriaCreateDTO update(@PathVariable("id") UUID id, @RequestBody CategoriaCreateDTO categoriaCreateDTO) {
+        return service.update(id, categoriaCreateDTO);
     }
-    // deletar uma categoria pelo seu id
+
+    //    deletar uma categoria pelo seu id
     @DeleteMapping("/{id}")
-    public void deleteById(@PathVariable("id")UUID id){
+    public void deleteById(@PathVariable("id") UUID id) {
         service.deleteById(id);
     }
 }

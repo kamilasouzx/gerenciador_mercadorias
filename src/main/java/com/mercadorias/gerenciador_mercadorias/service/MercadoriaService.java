@@ -16,58 +16,63 @@ public class MercadoriaService {
     private MercadoriaRepository mercadoriaRepository;
 
     public MercadoriaCreateDTO findById(UUID id) {
-        //retorna uma entidade mercadoria
+//        retorna uma entidade Mercadoria
         Mercadoria mercadoria = mercadoriaRepository.findById(id).orElseThrow();
-        //metodo para converter uma mercadoria entity em mercadoriaCreateDTO
-        MercadoriaCreateDTO mercadoriaCreateDTO = convertToDTO(mercadoria);
+//        metodo para converter uma mercadoria entity em mercadoriaCreateDto
+        MercadoriaCreateDTO mercadoriaCreateDTO = convertToDto(mercadoria);
         return mercadoriaCreateDTO;
     }
 
-    //metodo para salvar uma mercadoria
-    public MercadoriaCreateDTO save(MercadoriaCreateDTO mercadoriaCreateDTO) {
-        Mercadoria mercadoria = convertToEntity(mercadoriaCreateDTO);
+    //    metodo para salvar uma mercadoria
+    public MercadoriaCreateDTO save(MercadoriaCreateDTO mercadoriaDto) {
+        Mercadoria mercadoria = convertToEntity(mercadoriaDto);
         mercadoria = mercadoriaRepository.save(mercadoria);
-        return convertToDTO(mercadoria);
+        return convertToDto(mercadoria);
     }
 
-    //metodo para atualizar uma mercadoria
-    public MercadoriaCreateDTO update(UUID id, MercadoriaCreateDTO mercadoriaCreateDTO) {
-        Mercadoria mercadoria = convertToEntity(mercadoriaCreateDTO);
+    //    metodo para atualizar uma mercadoria
+    public MercadoriaCreateDTO update(UUID id, MercadoriaCreateDTO mercadoriaDto) {
+        Mercadoria mercadoria = convertToEntity (mercadoriaDto);
         mercadoria.setId(id);
         mercadoria = mercadoriaRepository.save(mercadoria);
-        return convertToDTO(mercadoria);
+        return convertToDto(mercadoria);
     }
 
-    //metodo para deletar uma mercadoria
+    //    metodo para deletar uma mercadoria
     public void deleteById(UUID id) {
         mercadoriaRepository.deleteById(id);
     }
 
-    //metodo para listar todas as mercadorias
+    //    metodo para listar todas as mercadorias
     public List<MercadoriaCreateDTO> findAll() {
         List<Mercadoria> mercadorias = mercadoriaRepository.findAll();
-        //criar lista de mercadoriaCreateDTO
-        List<MercadoriaCreateDTO> mercadoriaCreateDTOs = new ArrayList<>();
-        //para cada mercadoria na lista de mercadorias, converter para DTO e add
+//        criar lista de mercadoriaCreateDTO
+        List<MercadoriaCreateDTO> mercadoriasDTO = new ArrayList<>();
+//        para cada mercadoria na lista de mercadoria, converter para Dto e add na lista dto
         for (Mercadoria mercadoria : mercadorias) {
-            mercadoriaCreateDTOs.add(convertToDTO(mercadoria));
+            mercadoriasDTO.add(convertToDto(mercadoria));
         }
-        return mercadoriaCreateDTOs;
+        return mercadoriasDTO;
     }
 
-    public MercadoriaCreateDTO convertToDTO(Mercadoria mercadoria) {
+    public MercadoriaCreateDTO convertToDto(Mercadoria mercadoria) {
         MercadoriaCreateDTO mercadoriaCreateDTO = new MercadoriaCreateDTO();
+//        pegar os dados da mercadoria e passar para o mercadoriaCreateDto
         mercadoriaCreateDTO.setNome(mercadoria.getNome());
         mercadoriaCreateDTO.setPreco(mercadoria.getPreco());
         mercadoriaCreateDTO.setQuantidade(mercadoria.getQuantidade());
+        mercadoriaCreateDTO.setCategoria(mercadoria.getCategoria());
+        mercadoriaCreateDTO.setFornecedor(mercadoria.getFornecedor());
         return mercadoriaCreateDTO;
     }
 
     public Mercadoria convertToEntity(MercadoriaCreateDTO mercadoriaCreateDTO) {
         Mercadoria mercadoria = new Mercadoria();
-        mercadoria.setNome(mercadoriaCreateDTO.getNome());
+        mercadoria.setNome((mercadoriaCreateDTO.getNome()));
         mercadoria.setPreco(mercadoriaCreateDTO.getPreco());
         mercadoria.setQuantidade(mercadoriaCreateDTO.getQuantidade());
+        mercadoria.setCategoria(mercadoriaCreateDTO.getCategoria());
+        mercadoria.setFornecedor(mercadoriaCreateDTO.getFornecedor());
         return mercadoria;
     }
 }

@@ -10,7 +10,7 @@ public class FornecedorCreateDTO {
     public FornecedorCreateDTO() {
     }
 
-    public FornecedorCreateDTO(UUID ID, String nome, String contato, String endereco) {
+    public FornecedorCreateDTO(String nome, String contato, String endereco) {
         this.nome = nome;
         this.contato = contato;
         this.endereco = endereco;

@@ -2,37 +2,35 @@ package com.mercadorias.gerenciador_mercadorias.entity;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
 @Table(name = "mercadoria")
 public class Mercadoria {
     @Id
-    @GeneratedValue(strategy =  GenerationType.AUTO,generator="UUID")
-    @Column(nullable = false,updatable = false)
+    @GeneratedValue(strategy = GenerationType.AUTO, generator = "UUID")
+    @Column(nullable = false, updatable = false)
     private UUID id;
-    @Column(nullable = false)
+    @Column(nullable = false, updatable = false)
     private String nome;
-    @Column(nullable = false)
-    private float preco;
-    @Column(nullable = false)
+    @Column(precision = 4, scale = 2, nullable = false, updatable = false)
+    private BigDecimal preco;
+    @Column(nullable = false, updatable = false)
     private int quantidade;
 
-    //relacionamentos
     @ManyToOne
-    @JoinColumn (name = "categoria_id")
+    @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
     @ManyToOne
-    @JoinColumn (name = "fornecedor_id")
+    @JoinColumn(name = "fornecedor_id", nullable = false)
     private Fornecedor fornecedor;
 
-    //construtores
     public Mercadoria() {
     }
 
-    public Mercadoria(UUID id, String nome, float preco, int quantidade) {
-        this.id = id;
+    public Mercadoria(String nome, BigDecimal preco, int quantidade) {
         this.nome = nome;
         this.preco = preco;
         this.quantidade = quantidade;
@@ -54,11 +52,11 @@ public class Mercadoria {
         this.nome = nome;
     }
 
-    public float getPreco() {
+    public BigDecimal getPreco() {
         return preco;
     }
 
-    public void setPreco(float preco) {
+    public void setPreco(BigDecimal preco) {
         this.preco = preco;
     }
 
@@ -68,5 +66,21 @@ public class Mercadoria {
 
     public void setQuantidade(int quantidade) {
         this.quantidade = quantidade;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
+
+    public Fornecedor getFornecedor() {
+        return fornecedor;
+    }
+
+    public void setFornecedor(Fornecedor fornecedor) {
+        this.fornecedor = fornecedor;
     }
 }

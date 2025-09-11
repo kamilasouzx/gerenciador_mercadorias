@@ -6,11 +6,11 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name= "fornecedor")
+@Table(name = "fornecedor")
 public class Fornecedor {
     @Id
-    @GeneratedValue(strategy =  GenerationType.AUTO,generator="UUID")
-    @Column(nullable = false,updatable = false)
+    @GeneratedValue(strategy = GenerationType.AUTO, generator = "UUID")
+    @Column(nullable = false, updatable = false)
     private UUID id;
     @Column(nullable = false)
     private String nome;
@@ -26,6 +26,7 @@ public class Fornecedor {
     //construtores
     public Fornecedor() {
     }
+
     public Fornecedor(UUID id, String nome, String contato, String endereco) {
         this.id = id;
         this.nome = nome;

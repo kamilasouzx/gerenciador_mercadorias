@@ -10,7 +10,7 @@ public class CategoriaCreateDTO {
 
     }
 
-    public CategoriaCreateDTO(UUID id, String nome, String descricao) {
+    public CategoriaCreateDTO(String nome, String descricao) {
         this.nome = nome;
         this.descricao = descricao;
     }
@@ -31,5 +31,3 @@ public class CategoriaCreateDTO {
         this.descricao = descricao;
     }
 }
-
-

@@ -14,33 +14,33 @@ public class FornecedorController {
         @Autowired
         FornecedorService service;
 
-        // pegar um fornecedor pelo seu id
-        @GetMapping("/{id}")
-        public FornecedorCreateDTO findById(@PathVariable("id") UUID id){
-            return service.findById (id);
-        }
-        // pegar todos os fornecedores
-        @GetMapping
-        public List<FornecedorCreateDTO> findAll(){
-            return service.findAll();
-        }
-        // salvar um fornecedor
-        @PostMapping
-        public FornecedorCreateDTO save(
-                @RequestBody FornecedorCreateDTO fornecedorCreateDTO ){
-            return service.save(fornecedorCreateDTO);
-        }
-        // atualizar um fornecedor
-        @PutMapping("/{id}")
-        public FornecedorCreateDTO update(
-                @PathVariable("id")UUID id,
-                @RequestBody FornecedorCreateDTO fornecedorCreateDTO){
-            return service.update(id,fornecedorCreateDTO);
-        }
-        // deletar um fornecedor pelo seu id
-        @DeleteMapping("/{id}")
-        public void deleteById(@PathVariable("id")UUID id){
-            service.deleteById(id);
-        }
+    //    pegar um fornecedor pelo seu id
+    @GetMapping("/{id}")
+    public FornecedorCreateDTO findById(@PathVariable("id") UUID id){
+        return service.findById(id);
     }
 
+    //    pegar todos os fornecedores
+    @GetMapping
+    public List<FornecedorCreateDTO> findAll() {
+        return service.findAll();
+    }
+
+    //    salvar um fornecedor
+    @PostMapping
+    public FornecedorCreateDTO save(@RequestBody FornecedorCreateDTO fornecedorCreateDTO) {
+        return service.save(fornecedorCreateDTO);
+    }
+
+    //    atualizar um fornecedor
+    @PutMapping("{id}")
+    public FornecedorCreateDTO update(@PathVariable("id") UUID id, @RequestBody FornecedorCreateDTO fornecedorCreateDTO) {
+        return service.update(id, fornecedorCreateDTO);
+    }
+
+    //    deletar um fornecedor pelo seu id
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable("id") UUID id) {
+        service.deleteById(id);
+    }
+}
