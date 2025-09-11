@@ -1,5 +1,6 @@
 package com.mercadorias.gerenciador_mercadorias.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mercadorias.gerenciador_mercadorias.entity.Categoria;
 import com.mercadorias.gerenciador_mercadorias.entity.Fornecedor;
 
@@ -9,7 +10,9 @@ public class MercadoriaCreateDTO {
     private String nome;
     private BigDecimal preco;
     private int quantidade;
+    @JsonIgnore
     private Categoria categoria;
+    @JsonIgnore
     private Fornecedor fornecedor;
 
     public MercadoriaCreateDTO () {
